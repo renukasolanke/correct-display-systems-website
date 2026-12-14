@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Product } from '../data/products';
+import { ProductZoomImage } from './AnimatedImage';
 import { ButtonLink } from './Button';
 
 interface ProductCardProps {
@@ -21,10 +22,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <article
-      className="product-card cursor-pointer"
-      onClick={handleCardClick}
-    >
+    <article className="product-card cursor-pointer" onClick={handleCardClick}>
       <Link
         to={detailPath}
         className="product-card-media image-frame block"
@@ -34,10 +32,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {product.hasSpecialOrder4x10 && (
           <span className="product-special-badge">4 x 10 ft Special Order</span>
         )}
-        <img
+        <ProductZoomImage
           src={product.image}
-          alt={`${product.code} ${product.name} — AI-generated reference mockup`}
+          alt={`${product.code} ${product.name} (${product.category}) — catalogue reference mockup`}
           loading="lazy"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 320px"
         />
       </Link>
 
@@ -71,10 +70,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <div className="product-card-actions">
           <ButtonLink to={detailPath} variant="secondary" size="sm">
-            Specs &amp; Sizes
+            View Details
           </ButtonLink>
           <ButtonLink
-            to={`/get-in-touch?product=${encodeURIComponent(product.name)}&code=${encodeURIComponent(
+            to={`/contact?product=${encodeURIComponent(product.name)}&code=${encodeURIComponent(
               product.code
             )}`}
             variant="primary"

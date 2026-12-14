@@ -4,55 +4,44 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
-import { GetInTouch } from './pages/GetInTouch';
+import { Products } from './pages/Products';
+import { ProductCategory } from './pages/ProductCategory';
 import { ProductDetails } from './pages/ProductDetails';
+import { GetInTouch } from './pages/GetInTouch';
+import { NotFound } from './pages/NotFound';
 
-const ScrollManager: React.FC = () => {
-  const location = useLocation();
+const ScrollToTopOnRouteChange: React.FC = () => {
+  const { pathname } = useLocation();
 
   React.useEffect(() => {
-    const state = location.state as { scrollTo?: string } | null;
-    const targetId = state?.scrollTo || (location.hash ? location.hash.slice(1) : '');
-
-    if (targetId) {
-      let attempts = 0;
-      const tryScroll = () => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-        if (attempts < 12) {
-          attempts += 1;
-          requestAnimationFrame(tryScroll);
-        }
-      };
-      requestAnimationFrame(tryScroll);
-      return;
-    }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location.pathname, location.hash, location.search, location.state]);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
 
   return null;
+};
+
+const LegacyContactRedirect: React.FC = () => {
+  const { search } = useLocation();
+  return <Navigate to={`/contact${search}`} replace />;
 };
 
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <ScrollManager />
+      <ScrollToTopOnRouteChange />
       <div className="min-h-screen flex flex-col bg-cds-white text-cds-black">
         <Navbar />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/about" element={<Navigate to="/about-us" replace />} />
-            <Route path="/get-in-touch" element={<GetInTouch />} />
+            <Route path="/about" element={<AboutUs />} />
+            <Route path="/about-us" element={<Navigate to="/about" replace />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/category/:categorySlug" element={<ProductCategory />} />
             <Route path="/products/:productSlug" element={<ProductDetails />} />
-            <Route path="/product/:productSlug" element={<ProductDetails />} />
-            <Route path="/products" element={<Navigate to="/#catalogue" replace />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="/contact" element={<GetInTouch />} />
+            <Route path="/get-in-touch" element={<LegacyContactRedirect />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

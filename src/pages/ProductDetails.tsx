@@ -1,12 +1,19 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getProductBySlug, IMAGE_SOURCE_NOTICE, PRODUCTS } from '../data/products';
+import {
+  CATEGORIES,
+  getProductBySlug,
+  IMAGE_SOURCE_NOTICE,
+  PRODUCTS,
+} from '../data/products';
+import { ProductDetailImage } from '../components/AnimatedImage';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ButtonLink } from '../components/Button';
 import { ProductCard } from '../components/ProductCard';
 import { ProductInfoSection } from '../components/ProductInfoSection';
 import { SectionTitle } from '../components/SectionTitle';
+import { NotFound } from './NotFound';
 
 const SPECIAL_ORDER_VALUE = '4 x 10 ft (Special Order)';
 const CUSTOM_ORDER_VALUE = 'Custom Size - As Per Order (Subject to manufacturing confirmation)';
@@ -26,8 +33,21 @@ export const ProductDetails: React.FC = () => {
     if (product) {
       setSelectedVariant(product.variants[0] ?? '');
       setSelectedSize(product.standardSizes[0] ?? '');
+      document.title = `${product.code} ${product.name} | Correct Display Systems`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) {
+        metaDesc.setAttribute(
+          'content',
+          `${product.code} ${product.name} (${product.category}): ${product.description}`
+        );
+      }
     }
   }, [product]);
+
+  const categoryMeta = useMemo(
+    () => (product ? CATEGORIES.find((c) => c.name === product.category) : undefined),
+    [product]
+  );
 
   const relatedProducts = useMemo(() => {
     if (!product) return [];
@@ -37,70 +57,37 @@ export const ProductDetails: React.FC = () => {
   }, [product]);
 
   if (!product) {
-    return (
-      <section className="section bg-white">
-        <div className="container">
-          <Breadcrumbs
-            items={[{ label: 'Home', to: '/' }, { label: 'Product Not Found' }]}
-            className="mb-6"
-          />
-          <div className="border border-[#E2E2E2] border-t-4 border-t-[#87CEEB] rounded-md p-8 max-w-xl">
-            <span className="section-eyebrow">Catalogue Lookup</span>
-            <h1 className="text-2xl font-bold text-[#111111] mt-2 mb-3">
-              Product Not Found
-            </h1>
-            <p className="text-[#444444] mb-6">
-              No active product matched &ldquo;{productSlug}&rdquo; in Correct Display Systems&apos;
-              61-product catalogue.
-            </p>
-            <ButtonLink
-              to="/#catalogue"
-              state={{ scrollTo: 'catalogue' }}
-              variant="primary"
-              size="md"
-            >
-              <ArrowLeft size={16} />
-              Back to Products
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-    );
+    return <NotFound />;
   }
 
-  const enquiryUrl = `/get-in-touch?product=${encodeURIComponent(
+  const categoryUrl = categoryMeta ? `/products/category/${categoryMeta.id}` : '/products';
+
+  const enquiryUrl = `/contact?product=${encodeURIComponent(
     product.name
   )}&code=${encodeURIComponent(product.code)}&variant=${encodeURIComponent(
     selectedVariant
   )}&size=${encodeURIComponent(selectedSize)}`;
 
   return (
-    <>
-      {/* Product Header & Breadcrumb Strip */}
+    <div>
+      {/* Breadcrumb & Back to Products Strip */}
       <section className="bg-[#F8F9FA] border-b border-[#E2E2E2] py-5">
         <div className="container flex flex-wrap items-center justify-between gap-4">
           <Breadcrumbs
             items={[
               { label: 'Home', to: '/' },
-              {
-                label: 'Products',
-                to: '/#catalogue',
-              },
-              {
-                label: product.category,
-                to: `/?category=${encodeURIComponent(product.category)}#catalogue`,
-              },
+              { label: 'Products', to: '/products' },
+              { label: product.category, to: categoryUrl },
               { label: `${product.code} ${product.name}` },
             ]}
           />
 
           <Link
-            to={`/?category=${encodeURIComponent(product.category)}#catalogue`}
-            state={{ scrollTo: 'catalogue' }}
+            to={categoryUrl}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] hover:underline decoration-[#87CEEB] underline-offset-4"
           >
             <ArrowLeft size={15} />
-            Back to Products
+            Back to {product.category}
           </Link>
         </div>
       </section>
@@ -115,18 +102,18 @@ export const ProductDetails: React.FC = () => {
                 <span className="inline-block bg-[#111111] text-white text-xs font-bold px-2.5 py-1 rounded-sm tracking-wider">
                   {product.code}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555]">
+                <Link
+                  to={categoryUrl}
+                  className="text-xs font-bold uppercase tracking-wider text-[#555555] hover:text-[#111111]"
+                >
                   Group {product.categoryNumber} · {product.category}
-                </span>
+                </Link>
               </div>
 
-              <div className="p-6 sm:p-8 bg-white flex items-center justify-center aspect-[4/3]">
-                <img
-                  src={product.image}
-                  alt={`${product.code} ${product.name} — AI-generated reference mockup`}
-                  className="w-full h-full object-contain"
-                />
-              </div>
+              <ProductDetailImage
+                src={product.image}
+                alt={`${product.code} ${product.name} — AI-generated reference mockup`}
+              />
 
               <div className="px-4 py-3 bg-[#F8F9FA] border-t border-[#E2E2E2] text-xs text-[#555555] leading-relaxed">
                 {IMAGE_SOURCE_NOTICE}
@@ -137,9 +124,9 @@ export const ProductDetails: React.FC = () => {
           {/* Specifications & Enquiry Configuration Column */}
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div>
-              <span className="section-eyebrow">
+              <Link to={categoryUrl} className="section-eyebrow hover:border-[#111111]">
                 {product.code} · {product.category}
-              </span>
+              </Link>
               <h1 className="text-2xl sm:text-3xl font-bold text-[#111111] mt-1 mb-3">
                 {product.name}
               </h1>
@@ -231,24 +218,18 @@ export const ProductDetails: React.FC = () => {
               </div>
             )}
 
-            {/* Prominent Get Enquiry CTA + Back Link */}
+            {/* Prominent Enquiry CTA + Back to Products */}
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
               <ButtonLink to={enquiryUrl} variant="primary" size="lg" className="flex-1">
-                Get Enquiry for {product.code} {product.name}
+                Request an Enquiry
                 <ArrowRight size={17} />
               </ButtonLink>
-              <ButtonLink
-                to="/#catalogue"
-                state={{ scrollTo: 'catalogue' }}
-                variant="secondary"
-                size="lg"
-              >
+              <ButtonLink to="/products" variant="secondary" size="lg">
                 <ArrowLeft size={16} />
-                Back to Products
+                All 61 Products
               </ButtonLink>
             </div>
 
-            {/* Reusable Product Information Section */}
             <ProductInfoSection product={product} />
 
             <div className="notice-box text-xs sm:text-sm">
@@ -271,8 +252,7 @@ export const ProductDetails: React.FC = () => {
                 title={`Related Products in ${product.category}`}
               />
               <Link
-                to={`/?category=${encodeURIComponent(product.category)}#catalogue`}
-                state={{ scrollTo: 'catalogue' }}
+                to={categoryUrl}
                 className="text-sm font-semibold text-[#111111] hover:underline decoration-[#87CEEB] underline-offset-4 mb-4"
               >
                 View all in {product.category} →
@@ -287,6 +267,6 @@ export const ProductDetails: React.FC = () => {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 };

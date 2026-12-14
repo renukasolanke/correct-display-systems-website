@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 84" fill="none">
+  <defs>
+    <clipPath id="cds-square-clip-dark">
+      <rect x="0" y="3" width="78" height="78" />
+    </clipPath>
+  </defs>
+
+  <!-- Recolored Square Icon Mark: Sky Blue (#87CEEB) + White (#FFFFFF) C and Checkmark -->
+  <g clip-path="url(#cds-square-clip-dark)">
+    <rect x="0" y="3" width="78" height="78" fill="#87CEEB" />
+    <text
+      x="26"
+      y="39"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', Times, serif"
+      font-size="37"
+      font-weight="700"
+      fill="#FFFFFF"
+    >C</text>
+    <path
+      d="M 0 46 C 6 43 13 44 16 49 L 25 63 L 68 3 L 78 3 L 78 15 L 30 81 L 16 81 L 0 58 Z"
+      fill="#FFFFFF"
+    />
+  </g>
+
+  <!-- Wordmark for Dark (#111111) Backgrounds -->
+  <text
+    x="88"
+    y="34"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-size="29"
+    font-weight="800"
+    letter-spacing="0.4"
+    fill="#87CEEB"
+  >CORRECT DISPLAY</text>
+  <text
+    x="92"
+    y="69"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="0.5"
+    fill="#FFFFFF"
+  >SYSTEMS</text>
+  <rect x="96" y="76" width="164" height="2" fill="#87CEEB" />
+</svg>

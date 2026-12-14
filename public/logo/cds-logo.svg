@@ -1,8 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 48" fill="none">
-  <rect x="2" y="4" width="40" height="40" rx="4" fill="#111111"/>
-  <rect x="8" y="10" width="28" height="20" rx="2" fill="#FFFFFF" stroke="#87CEEB" stroke-width="2.5"/>
-  <path d="M14 20L18 24L29 14" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="13" y="33" width="18" height="3" rx="1" fill="#87CEEB"/>
-  <text x="52" y="23" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#111111" letter-spacing="0.6">CORRECT</text>
-  <text x="52" y="38" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#4A4A4A" letter-spacing="1.3">DISPLAY SYSTEMS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 84" fill="none">
+  <defs>
+    <clipPath id="cds-square-clip">
+      <rect x="0" y="3" width="78" height="78" />
+    </clipPath>
+  </defs>
+
+  <!-- Recolored Square Icon Mark: Sky Blue (#87CEEB) + White (#FFFFFF) C and Checkmark -->
+  <g clip-path="url(#cds-square-clip)">
+    <rect x="0" y="3" width="78" height="78" fill="#87CEEB" />
+    <text
+      x="26"
+      y="39"
+      text-anchor="middle"
+      font-family="Georgia, 'Times New Roman', Times, serif"
+      font-size="37"
+      font-weight="700"
+      fill="#FFFFFF"
+    >C</text>
+    <path
+      d="M 0 46 C 6 43 13 44 16 49 L 25 63 L 68 3 L 78 3 L 78 15 L 30 81 L 16 81 L 0 58 Z"
+      fill="#FFFFFF"
+    />
+  </g>
+  <rect x="0.5" y="3.5" width="77" height="77" stroke="#87CEEB" stroke-width="1" fill="none" />
+
+  <!-- Wordmark for Light Backgrounds -->
+  <text
+    x="88"
+    y="34"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-size="29"
+    font-weight="800"
+    letter-spacing="0.4"
+    fill="#111111"
+  >CORRECT DISPLAY</text>
+  <text
+    x="92"
+    y="69"
+    font-family="Inter, Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="0.5"
+    fill="#111111"
+  >SYSTEMS</text>
+  <rect x="96" y="76" width="164" height="2" fill="#87CEEB" />
 </svg>

@@ -1,118 +1,115 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Filter, Search } from 'lucide-react';
+import React, { useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import {
   CATEGORIES,
   IMAGE_SOURCE_NOTICE,
   PRODUCTS,
-  ProductCategory,
   SIZING_POLICY,
 } from '../data/products';
-import { Button, ButtonLink } from '../components/Button';
-import { CategoryCard } from '../components/CategoryCard';
-import { ProductCard } from '../components/ProductCard';
+import { HeroParallaxImage, ProductZoomImage } from '../components/AnimatedImage';
+import { ButtonLink } from '../components/Button';
 import { SectionTitle } from '../components/SectionTitle';
 
-const WHY_CHOOSE_US = [
+const FEATURED_PRODUCT_IDS = [1, 2, 9, 25, 33, 35, 42, 49];
+
+const WHY_CHOOSE_PRODUCTS = [
   {
     code: '01',
-    title: 'Custom Product Options',
+    title: '61 Distinct Product Configurations',
     description:
-      'Custom Size - As Per Order is available on eligible writing boards, notice boards, sliding channel assemblies, glass/acrylic panels, and mild-steel stands, subject to manufacturing confirmation.',
+      'Separated clearly across writing boards, stand assemblies, notice cabinets, sliding channel tracks, glass/acrylic panels, planners, and stands.',
   },
   {
     code: '02',
-    title: 'Multiple Writing & Display Solutions',
+    title: 'Standard Through 4 x 8 ft & Special Orders',
     description:
-      'A structured catalogue of 61 supplied products covering green and black chalkboards, magnetic and non-magnetic whiteboards, pin-up notice cabinets, glass boards, and planners.',
+      'Applicable boards support standard formats up to 4 x 8 ft, with 4 x 10 ft quoted as Special Order after construction, seam, and logistics review.',
   },
   {
     code: '03',
-    title: 'Institutional & Office Applications',
+    title: 'Custom Sizing As Per Order',
     description:
-      'Standard board formats through 4 x 8 ft and 4 x 10 ft Special Order options built for classrooms, coaching institutes, offices, factories, hospitals, and training rooms.',
+      'Non-consumable boards, frames, and MS stands can be specified to custom dimensions subject to manufacturing confirmation.',
   },
   {
     code: '04',
-    title: 'Enquiry-Based Specification Review',
+    title: 'Verified Specification Review',
     description:
-      'Every quotation is reviewed directly against your required dimensions, quantity, surface variant, stand or wall mounting, and installation requirements before order confirmation.',
+      'Every enquiry undergoes manufacturing review for surface material, magnetic property, stand stability, and availability prior to order acceptance.',
+  },
+];
+
+const APPLICATIONS = [
+  {
+    name: 'Schools & Colleges',
+    summary:
+      'Green chalkboards, black chalkboards, graph writing boards, school timetable boards, combination boards, and fabric or felt notice boards.',
+  },
+  {
+    name: 'Offices',
+    summary:
+      'Dry-erase white marker boards, magnetic notice boards, weekly and monthly planners, key holder boards, and wall-mounted acrylic displays.',
+  },
+  {
+    name: 'Training Centres',
+    summary:
+      'Double-sided and revolving stand boards, movable wheeled marker boards, tripod easels, and flip-chart stand assemblies.',
+  },
+  {
+    name: 'Corporate Spaces',
+    summary:
+      'Frameless and magnetic glass boards, glass planner boards, lobby information boards, and conference room writing systems.',
+  },
+  {
+    name: 'Institutions & Industry',
+    summary:
+      'Horizontal sliding aluminium channel systems, lockable acrylic/glass-door notice cabinets, safety information boards, and exhibition panels.',
   },
 ];
 
 export const Home: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = (searchParams.get('category') as ProductCategory | 'All') || 'All';
-
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState<string>('');
-
   useEffect(() => {
-    const catParam = searchParams.get('category');
-    if (catParam && CATEGORIES.some((c) => c.name === catParam)) {
-      setSelectedCategory(catParam);
-    } else if (!catParam) {
-      setSelectedCategory('All');
-    }
-  }, [searchParams]);
-
-  const handleCategoryChange = (categoryName: string) => {
-    setSelectedCategory(categoryName);
-    if (categoryName === 'All') {
-      searchParams.delete('category');
-      setSearchParams(searchParams, { replace: true });
-    } else {
-      setSearchParams({ category: categoryName }, { replace: true });
-    }
-  };
-
-  const scrollToCatalogue = () => {
-    document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const filteredProducts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
-      const matchesCategory =
-        selectedCategory === 'All' || product.category === selectedCategory;
-
-      if (!matchesCategory) return false;
-      if (!q) return true;
-
-      return (
-        product.name.toLowerCase().includes(q) ||
-        product.code.toLowerCase().includes(q) ||
-        product.category.toLowerCase().includes(q) ||
-        product.description.toLowerCase().includes(q) ||
-        product.variantsLabel.toLowerCase().includes(q) ||
-        product.usage.some((u) => u.toLowerCase().includes(q)) ||
-        product.searchPhrases.some((s) => s.toLowerCase().includes(q))
+    document.title = 'Correct Display Systems | Writing, Notice & Display Board Manufacturer';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Correct Display Systems supplies 61 writing boards, boards with stands, notice and display boards, sliding aluminium channel boards, glass and acrylic boards, office planners, and stands.'
       );
-    });
-  }, [selectedCategory, searchQuery]);
+    }
+  }, []);
+
+  const featuredProducts = useMemo(
+    () =>
+      FEATURED_PRODUCT_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(
+        (p): p is NonNullable<typeof p> => Boolean(p)
+      ),
+    []
+  );
 
   return (
-    <>
-      {/* 1. Professional Hero Section */}
+    <div>
+      {/* 1. Hero Section with Manufacturing Banner Visual */}
       <section className="bg-white border-b border-[#E2E2E2] py-12 lg:py-16">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
             <span className="section-eyebrow">Correct Display Systems</span>
-            <h1 className="mt-2 mb-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#111111] leading-[1.15]">
-              Writing, Notice &amp; Display Board Manufacturing for Institutional &amp; Office Spaces
+            <h1 className="mt-2 mb-4 text-3xl sm:text-4xl lg:text-[2.7rem] font-bold tracking-tight text-[#111111] leading-[1.15]">
+              Industrial Writing, Notice &amp; Display Board Solutions
             </h1>
             <p className="mb-6 text-base sm:text-lg text-[#444444] leading-relaxed max-w-xl">
-              Correct Display Systems supplies a structured range of 61 writing boards,
-              stand-mounted assemblies, notice cabinets, aluminium sliding channel systems,
-              glass and acrylic boards, office planners, and display accessories.
+              Correct Display Systems supplies 61 active writing boards, stand-mounted assemblies,
+              notice cabinets, sliding aluminium channel systems, glass and acrylic panels, office
+              planners, and accessories across 7 specialized categories.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-8">
-              <Button variant="primary" size="lg" onClick={scrollToCatalogue}>
-                Explore Products
+              <ButtonLink to="/products" variant="primary" size="lg">
+                Explore All 61 Products
                 <ArrowRight size={17} />
-              </Button>
-              <ButtonLink to="/get-in-touch" variant="secondary" size="lg">
+              </ButtonLink>
+              <ButtonLink to="/contact" variant="secondary" size="lg">
                 Get In Touch
               </ButtonLink>
             </div>
@@ -140,79 +137,36 @@ export const Home: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="border border-[#E2E2E2] border-t-4 border-t-[#87CEEB] rounded-md bg-white shadow-sm overflow-hidden">
-              <div className="bg-[#F8F9FA] p-6 sm:p-8 flex items-center justify-center border-b border-[#E2E2E2]">
-                <img
-                  src="/images/products/02-white-marker-board.png"
-                  alt="Correct Display Systems #02 White Marker Board — AI-generated reference mockup"
-                  className="w-full max-w-[360px] h-56 sm:h-64 object-contain"
-                />
-              </div>
-              <div className="grid grid-cols-3 divide-x divide-[#E2E2E2] bg-white">
-                <Link
-                  to="/products/green-chalk-board"
-                  className="p-3 flex flex-col items-center gap-2 hover:bg-[#F2FAFD] transition-colors"
-                >
-                  <img
-                    src="/images/products/01-green-chalk-board.png"
-                    alt="#01 Green Chalk Board"
-                    className="h-14 w-auto object-contain"
-                  />
-                  <span className="text-xs font-semibold text-[#111111] text-center">
-                    #01 Green Chalk Board
-                  </span>
-                </Link>
-                <Link
-                  to="/products/horizontal-sliding-writing-board"
-                  className="p-3 flex flex-col items-center gap-2 hover:bg-[#F2FAFD] transition-colors"
-                >
-                  <img
-                    src="/images/products/33-horizontal-sliding-writing-board.png"
-                    alt="#33 Horizontal Sliding Writing Board"
-                    className="h-14 w-auto object-contain"
-                  />
-                  <span className="text-xs font-semibold text-[#111111] text-center">
-                    #33 Sliding Board
-                  </span>
-                </Link>
-                <Link
-                  to="/products/acrylic-door-notice-board"
-                  className="p-3 flex flex-col items-center gap-2 hover:bg-[#F2FAFD] transition-colors"
-                >
-                  <img
-                    src="/images/products/25-acrylic-door-notice-board.png"
-                    alt="#25 Acrylic Door Notice Board"
-                    className="h-14 w-auto object-contain"
-                  />
-                  <span className="text-xs font-semibold text-[#111111] text-center">
-                    #25 Notice Cabinet
-                  </span>
-                </Link>
-              </div>
+            <div className="border border-[#E2E2E2] border-t-4 border-t-[#87CEEB] rounded-md overflow-hidden bg-[#111111] shadow-sm">
+              <HeroParallaxImage
+                src="/images/banners/hero-banner.svg"
+                alt="Correct Display Systems writing boards, sliding aluminium channels, notice cabinets, and stand systems overview"
+                loading="eager"
+                width={1200}
+                height={560}
+              />
             </div>
-            <p className="mt-2.5 text-xs text-[#666666]">{IMAGE_SOURCE_NOTICE}</p>
           </div>
         </div>
       </section>
 
-      {/* 2. Company Introduction */}
+      {/* 2. Short Company Overview */}
       <section className="py-12 bg-[#F8F9FA] border-b border-[#E2E2E2]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8">
             <SectionTitle
-              eyebrow="Company Introduction"
-              title="Dedicated Writing &amp; Display Board Supply Across 7 Product Groups"
+              eyebrow="Company Overview"
+              title="Structured Display Supply for Education, Offices &amp; Industry"
             />
             <p className="text-sm sm:text-base text-[#444444] leading-relaxed m-0 max-w-3xl">
-              Correct Display Systems organizes its supplied range into 61 exact catalogue products
-              for schools, colleges, offices, training centres, hospitals, factories, and board
-              fabricators. Each listing separates standard formats, 4 x 10 ft Special Order
-              requirements, and custom-size eligibility so buyers receive accurate specifications
-              before manufacturing confirmation.
+              From school green chalkboards and magnetic marker boards to horizontal sliding track
+              systems and enclosed notice cabinets, our catalogue separates every construction
+              clearly by surface, stand type, standard size, 4 x 10 ft Special Order status, and
+              custom-order eligibility.
             </p>
           </div>
           <div className="lg:col-span-4 flex lg:justify-end">
-            <ButtonLink to="/about-us" variant="secondary" size="md">
+            <ButtonLink to="/about" variant="secondary" size="md">
               About Correct Display Systems
               <ArrowRight size={15} />
             </ButtonLink>
@@ -220,159 +174,148 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. Product Category Showcase */}
+      {/* 3. Featured Product Categories */}
       <section className="section bg-white border-b border-[#E2E2E2]">
         <div className="container">
-          <SectionTitle
-            eyebrow="Product Categories"
-            title="Seven Core Product Groups"
-            subtitle="Select any category card below to filter the 61-product catalogue."
-          />
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
+            <SectionTitle
+              eyebrow="Product Categories"
+              title="Seven Specialized Product Groups"
+              subtitle="Select any category to open its dedicated product range page."
+            />
+            <Link
+              to="/products"
+              className="text-sm font-semibold text-[#111111] hover:underline decoration-[#87CEEB] underline-offset-4 mb-6"
+            >
+              Browse all 61 products →
+            </Link>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {CATEGORIES.map((category) => (
-              <CategoryCard
+              <Link
                 key={category.id}
-                category={category}
-                active={selectedCategory === category.name}
-                onSelect={(name) => {
-                  handleCategoryChange(name);
-                  scrollToCatalogue();
-                }}
-              />
+                to={`/products/category/${category.id}`}
+                className="category-card text-left border border-[#E2E2E2] hover:border-[#87CEEB] hover:bg-[#F2FAFD] rounded-md p-4 transition-colors flex flex-col bg-white"
+              >
+                <div className="w-full aspect-[4/3] bg-white border border-[#E2E2E2] rounded-sm p-3 mb-3 flex items-center justify-center">
+                  <ProductZoomImage
+                    src={category.image}
+                    alt={`${category.name} product group — catalogue reference mockup`}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 280px"
+                  />
+                </div>
+                <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#555555] mb-1">
+                  <span>Group {category.number}</span>
+                  <span>{category.count} Products</span>
+                </div>
+                <h3 className="text-base font-bold text-[#111111] mb-1">{category.name}</h3>
+                <p className="text-xs text-[#555555] m-0">{category.subtitle}</p>
+              </Link>
             ))}
 
-            <button
-              type="button"
-              onClick={() => {
-                handleCategoryChange('All');
-                scrollToCatalogue();
-              }}
-              className={`text-left border rounded-md p-4 transition-all cursor-pointer flex flex-col justify-between ${
-                selectedCategory === 'All'
-                  ? 'border-[#111111] bg-[#111111] text-white'
-                  : 'border-[#E2E2E2] bg-white hover:border-[#87CEEB] hover:bg-[#F2FAFD]'
-              }`}
+            <Link
+              to="/products"
+              className="text-left border border-[#111111] bg-[#111111] text-white rounded-md p-5 transition-colors flex flex-col justify-between hover:bg-[#222222]"
             >
               <div>
-                <span
-                  className={`inline-block text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-sm mb-3 ${
-                    selectedCategory === 'All'
-                      ? 'bg-[#87CEEB] text-[#111111]'
-                      : 'bg-[#E5F5FC] text-[#111111]'
-                  }`}
-                >
-                  Complete Range
+                <span className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-1 rounded-sm mb-3 bg-[#87CEEB] text-[#111111]">
+                  Full Catalogue
                 </span>
-                <h3
-                  className={`text-lg font-bold mb-2 ${
-                    selectedCategory === 'All' ? 'text-white' : 'text-[#111111]'
-                  }`}
-                >
-                  All 61 Products
-                </h3>
-                <p
-                  className={`text-sm ${
-                    selectedCategory === 'All' ? 'text-[#E0E0E0]' : 'text-[#555555]'
-                  }`}
-                >
-                  View every supplied writing board, stand assembly, notice cabinet, sliding track,
-                  planner, and accessory.
+                <h3 className="text-lg font-bold mb-2 text-white">All 61 Active Products</h3>
+                <p className="text-sm text-[#E0E0E0]">
+                  Search and filter the complete Correct Display Systems product directory on the
+                  Products page.
                 </p>
               </div>
-              <span
-                className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${
-                  selectedCategory === 'All' ? 'text-[#87CEEB]' : 'text-[#111111]'
-                }`}
-              >
-                Show All Categories
+              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#87CEEB]">
+                Open Products Page
                 <ArrowRight size={15} />
               </span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 4. Complete Product Catalogue & 5. Search / Category Filters */}
-      <section id="catalogue" className="section section-white">
+      {/* 4. Featured Products */}
+      <section className="section section-white">
         <div className="container">
-          <SectionTitle
-            eyebrow="Complete Catalogue (#01 – #61)"
-            title={selectedCategory === 'All' ? 'All 61 Active Products' : selectedCategory}
-            subtitle="Search by product name, #code, usage, or keyword, or filter by category. Click any card to view full specifications."
-          />
-
-          <div className="catalogue-toolbar">
-            <div className="search-box">
-              <Search size={18} />
-              <input
-                type="search"
-                className="search-input"
-                placeholder="Search by name, #code, or keyword (e.g. magnetic, glass, #06, school)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search products"
-              />
-            </div>
-
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <Filter size={17} className="text-[#111111]" />
-              <select
-                className="filter-select"
-                value={selectedCategory}
-                onChange={(e) => handleCategoryChange(e.target.value)}
-                aria-label="Filter by product category"
-              >
-                <option value="All">All Categories (61)</option>
-                {CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.name}>
-                    {cat.number}. {cat.name} ({cat.count})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <span className="results-count">
-              Showing {filteredProducts.length} of {PRODUCTS.length} products
-            </span>
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-2">
+            <SectionTitle
+              eyebrow="Featured Products"
+              title="Selected Boards &amp; Stand Systems"
+              subtitle="Highlights from across our 7 categories. Open any product to view confirmed options and send an enquiry."
+            />
+            <Link
+              to="/products"
+              className="text-sm font-semibold text-[#111111] hover:underline decoration-[#87CEEB] underline-offset-4 mb-6"
+            >
+              View all 61 products →
+            </Link>
           </div>
 
-          {filteredProducts.length === 0 ? (
-            <div className="notice-box">
-              No matching supplied products found for &ldquo;{searchQuery}&rdquo;.{' '}
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  handleCategoryChange('All');
-                }}
-                className="font-bold underline decoration-[#111111] cursor-pointer bg-transparent border-0 p-0 text-[#111111]"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredProducts.map((product) => (
+              <article
+                key={product.id}
+                className="border border-[#E2E2E2] border-t-[3px] border-t-[#87CEEB] rounded-md bg-white flex flex-col overflow-hidden hover:border-[#111111] transition-colors"
               >
-                Reset filters
-              </button>
-              .
-            </div>
-          ) : (
-            <div className="products-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          )}
+                <Link
+                  to={`/products/${product.slug}`}
+                  className="image-frame block"
+                  aria-label={`View details for ${product.code} ${product.name}`}
+                >
+                  <span className="product-code-badge">{product.code}</span>
+                  <ProductZoomImage
+                    src={product.image}
+                    alt={`${product.code} ${product.name} (${product.category}) — catalogue reference mockup`}
+                    loading="lazy"
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 44vw, 280px"
+                  />
+                </Link>
+                <div className="p-4 flex flex-col flex-1 gap-2">
+                  <span className="product-cat-label">{product.category}</span>
+                  <h3 className="text-base font-bold text-[#111111] m-0">
+                    <Link
+                      to={`/products/${product.slug}`}
+                      className="hover:underline decoration-[#87CEEB] underline-offset-4"
+                    >
+                      {product.name}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-[#444444] flex-1 m-0">{product.description}</p>
+                  <div className="pt-2">
+                    <ButtonLink
+                      to={`/products/${product.slug}`}
+                      variant="primary"
+                      size="sm"
+                      fullWidth
+                    >
+                      View Details
+                      <ArrowRight size={14} />
+                    </ButtonLink>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-6 mb-0 text-xs text-[#666666]">{IMAGE_SOURCE_NOTICE}</p>
         </div>
       </section>
 
-      {/* 6. Why Choose Us */}
+      {/* 5. Why Choose Our Products */}
       <section className="section bg-white border-b border-[#E2E2E2]">
         <div className="container">
           <SectionTitle
-            eyebrow="Why Choose Correct Display Systems"
-            title="Verified Product Range &amp; Transparent Sizing Policy"
-            subtitle="Structured catalogue selections confirmed by our manufacturing team prior to order finalization."
+            eyebrow="Why Choose Our Products"
+            title="Clear Specifications &amp; Sizing Governance"
+            subtitle="Structured product options confirmed by our manufacturing team prior to order finalization."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {WHY_CHOOSE_US.map((item) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+            {WHY_CHOOSE_PRODUCTS.map((item) => (
               <div
                 key={item.code}
                 className="border border-[#E2E2E2] rounded-md p-5 bg-[#F8F9FA] flex flex-col gap-2"
@@ -386,7 +329,7 @@ export const Home: React.FC = () => {
             ))}
           </div>
 
-          <div className="policy-grid mt-6">
+          <div className="policy-grid">
             {SIZING_POLICY.map((policy) => (
               <div key={policy.label} className="policy-card">
                 <span className="policy-label">{policy.label}</span>
@@ -397,35 +340,57 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. Custom Enquiry CTA */}
+      {/* 6. Applications */}
+      <section className="section section-white">
+        <div className="container">
+          <SectionTitle
+            eyebrow="Applications"
+            title="Used Across Educational, Corporate &amp; Industrial Environments"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {APPLICATIONS.map((sector) => (
+              <div
+                key={sector.name}
+                className="bg-white border border-[#E2E2E2] border-l-[3px] border-l-[#87CEEB] rounded-md p-5 flex flex-col gap-2"
+              >
+                <h3 className="text-base font-bold text-[#111111] m-0">{sector.name}</h3>
+                <p className="text-sm text-[#444444] m-0 leading-relaxed">{sector.summary}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Call To Action */}
       <section className="section bg-white">
         <div className="container">
           <div className="bg-[#111111] text-white border-t-[3px] border-t-[#87CEEB] rounded-md p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#87CEEB] mb-2">
-                Custom Enquiry Desk
+                Custom &amp; Bulk Enquiries
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white m-0 mb-2">
-                Have a custom size or institutional requirement?
+                Ready to Specify Your Display or Writing Boards?
               </h2>
               <p className="text-sm sm:text-base text-[#D4D4D4] m-0 leading-relaxed">
-                Contact our team with your product selection, required dimensions, quantity, surface
-                preference, stand or wall mounting, and delivery location.
+                Browse all 61 supplied products or contact our team with required dimensions,
+                quantity, mounting type, and delivery location.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3 shrink-0">
-              <ButtonLink to="/get-in-touch" variant="primary" size="lg">
-                Request Custom Enquiry
+              <ButtonLink to="/products" variant="primary" size="lg">
+                View Products
                 <ArrowRight size={17} />
               </ButtonLink>
-              <ButtonLink to="/about-us" variant="outline-light" size="lg">
-                About Our Company
+              <ButtonLink to="/contact" variant="outline-light" size="lg">
+                Contact Us
               </ButtonLink>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };

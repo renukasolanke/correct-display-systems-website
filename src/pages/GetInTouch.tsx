@@ -1,12 +1,24 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Product, PRODUCTS } from '../data/products';
+import { ProductZoomImage } from '../components/AnimatedImage';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { COMPANY_CONTACT_CONFIG, ContactForm } from '../components/ContactForm';
 
 export const GetInTouch: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<Product>(PRODUCTS[0]);
+
+  useEffect(() => {
+    document.title = 'Get In Touch | Correct Display Systems';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Contact Correct Display Systems for writing board, stand board, notice board, sliding channel, and custom-size enquiries.'
+      );
+    }
+  }, []);
 
   const contactItems = [
     { label: 'Company', value: COMPANY_CONTACT_CONFIG.companyName },
@@ -18,8 +30,8 @@ export const GetInTouch: React.FC = () => {
   ];
 
   return (
-    <>
-      {/* Dedicated Sky-Blue Tinted Contact Hero */}
+    <div>
+      {/* Sky-Blue Tinted Contact Hero */}
       <section className="bg-[#F2FAFD] border-b border-[#87CEEB] py-10 lg:py-14">
         <div className="container">
           <Breadcrumbs
@@ -28,19 +40,18 @@ export const GetInTouch: React.FC = () => {
           />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8">
-              <span className="section-eyebrow">Quotation &amp; Custom Order Desk</span>
+              <span className="section-eyebrow">Enquiry &amp; Quotation Desk</span>
               <h1 className="text-3xl sm:text-4xl font-bold text-[#111111] mt-2 mb-3 leading-[1.15]">
                 Get In Touch With Correct Display Systems
               </h1>
               <p className="text-base text-[#444444] m-0 leading-relaxed max-w-2xl">
                 Submit your selected product, required dimensions, quantity, location, and
-                mounting or installation requirements for manufacturing review and quotation.
+                mounting or installation requirements for manufacturing review.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
               <Link
-                to="/#catalogue"
-                state={{ scrollTo: 'catalogue' }}
+                to="/products"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111111] hover:underline decoration-[#111111] underline-offset-4"
               >
                 Browse All 61 Products
@@ -51,7 +62,7 @@ export const GetInTouch: React.FC = () => {
         </div>
       </section>
 
-      {/* Main Enquiry Form + Contact Config Column */}
+      {/* Main Contact Form + Context Column */}
       <section className="section bg-white">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7">
@@ -74,10 +85,11 @@ export const GetInTouch: React.FC = () => {
               </div>
               <div className="flex items-center gap-4">
                 <div className="w-20 h-20 bg-white border border-[#E2E2E2] rounded-sm p-2 shrink-0 flex items-center justify-center">
-                  <img
+                  <ProductZoomImage
                     src={selectedProduct.image}
-                    alt={`${selectedProduct.code} ${selectedProduct.name}`}
-                    className="w-full h-full object-contain"
+                    alt={`${selectedProduct.code} ${selectedProduct.name} — catalogue reference mockup`}
+                    loading="eager"
+                    sizes="80px"
                   />
                 </div>
                 <div>
@@ -116,15 +128,15 @@ export const GetInTouch: React.FC = () => {
               </dl>
             </div>
 
-            {/* Quotation Verification Policy */}
+            {/* Backend Integration Notice */}
             <div className="notice-box text-xs sm:text-sm">
-              <strong>Manufacturing Review Notice:</strong> All board dimensions, surface variants,
-              magnetic backing specs, stand capacities, and 4 x 10 ft Special Order panel
-              constructions are confirmed by our manufacturing team prior to order confirmation.
+              <strong>Backend Integration Notice:</strong> Form validation is active on this page,
+              and actual enquiry delivery requires configuring a backend API endpoint or email
+              handler in <code>COMPANY_CONTACT_CONFIG</code>.
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };

@@ -1,27 +1,21 @@
 import React from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../data/products';
 import { ButtonLink } from './Button';
 
 export const Footer: React.FC = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const handleCatalogueScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (location.pathname === '/') {
-      document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    navigate('/', { state: { scrollTo: 'catalogue' } });
-  };
-
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-grid">
           <div>
-            <h4>Correct Display Systems</h4>
+            <Link to="/" className="inline-block mb-3" aria-label="Correct Display Systems Home">
+              <img
+                src="/logo/cds-logo-dark.svg"
+                alt="Correct Display Systems"
+                className="h-10 w-auto"
+              />
+            </Link>
             <p className="m-0 mb-3 text-sm leading-relaxed text-[#D4D4D4]">
               Supplier of 61 writing boards, stand-mounted boards, notice and display cases,
               sliding aluminium channel systems, glass and acrylic boards, office planners, and
@@ -40,15 +34,13 @@ export const Footer: React.FC = () => {
                 <Link to="/">Home</Link>
               </li>
               <li>
-                <Link to="/about-us">About Us</Link>
+                <Link to="/about">About Us</Link>
               </li>
               <li>
-                <a href="/#catalogue" onClick={handleCatalogueScroll}>
-                  Products (61)
-                </a>
+                <Link to="/products">Products (61)</Link>
               </li>
               <li>
-                <Link to="/get-in-touch">Get In Touch</Link>
+                <Link to="/contact">Get In Touch</Link>
               </li>
             </ul>
           </div>
@@ -58,10 +50,7 @@ export const Footer: React.FC = () => {
             <ul className="footer-links">
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
-                  <Link
-                    to={`/?category=${encodeURIComponent(cat.name)}#catalogue`}
-                    state={{ scrollTo: 'catalogue' }}
-                  >
+                  <Link to={`/products/category/${cat.id}`}>
                     {cat.number}. {cat.name} ({cat.count})
                   </Link>
                 </li>
@@ -76,7 +65,7 @@ export const Footer: React.FC = () => {
               to manufacturing sign-off on material, magnetic property, stand strength, and
               availability.
             </p>
-            <ButtonLink to="/get-in-touch" variant="primary" size="sm">
+            <ButtonLink to="/contact" variant="primary" size="sm">
               Submit Enquiry
             </ButtonLink>
           </div>

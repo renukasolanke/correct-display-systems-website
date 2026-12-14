@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -7,6 +7,7 @@ import {
   IMAGE_SOURCE_NOTICE,
   SIZING_POLICY,
 } from '../data/products';
+import { ProductZoomImage } from '../components/AnimatedImage';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ButtonLink } from '../components/Button';
 import { SectionTitle } from '../components/SectionTitle';
@@ -16,7 +17,7 @@ const COMPANY_VALUES = [
     code: '01',
     title: 'Specification Accuracy',
     description:
-      'Every product is listed with exact catalogue naming, available surface variants, standard dimensions, and custom-size eligibility without unverified claims.',
+      'Every product is listed with exact catalogue naming, surface variants, standard dimensions, and custom-size eligibility without unverified claims.',
   },
   {
     code: '02',
@@ -28,11 +29,11 @@ const COMPANY_VALUES = [
     code: '03',
     title: 'Application-Matched Supply',
     description:
-      'Board assemblies, sliding channels, stands, and notice cabinets are matched directly to classrooms, corporate interiors, industrial plants, and institutional corridors.',
+      'Board assemblies, sliding channels, stands, and notice cabinets are matched directly to classrooms, corporate interiors, industrial units, and lobbies.',
   },
 ];
 
-const VERIFIED_CAPABILITIES = [
+const PRODUCT_FOCUS_ITEMS = [
   {
     title: 'Standard Board Formats (Up to 4 x 8 ft)',
     detail:
@@ -49,16 +50,27 @@ const VERIFIED_CAPABILITIES = [
       'Eligible writing boards, notice cabinets, sliding channel boards, glass/acrylic panels, and MS stands can be quoted to custom dimensions subject to manufacturing confirmation.',
   },
   {
-    title: 'Stocked-SKU Consumable Supply',
+    title: 'Quality & Customer Commitment',
     detail:
-      'Consumable accessories (#56 Magnetic Duster, #57 White Board Marker, #58 Board Magnets, #59 Board Cleaning Kit, and #60 Notice Board Push Pins) are supplied per stocked SKU.',
+      'All listed sizes and variants are confirmed with our manufacturing team on material, magnetic property, stand strength, and availability before final order confirmation.',
   },
 ];
 
 export const AboutUs: React.FC = () => {
+  useEffect(() => {
+    document.title = 'About Us | Correct Display Systems';
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Learn about Correct Display Systems, our 7 product categories, sizing policies, company values, and quality verification commitment.'
+      );
+    }
+  }, []);
+
   return (
-    <>
-      {/* 1. Dedicated Dark Corporate Page Hero */}
+    <div>
+      {/* Dark Editorial Page Hero */}
       <section className="bg-[#111111] text-white border-b-[3px] border-b-[#87CEEB] py-12 lg:py-16">
         <div className="container">
           <Breadcrumbs
@@ -69,29 +81,24 @@ export const AboutUs: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#87CEEB] mb-3">
-                Company Profile &amp; Governance
+                Company Introduction
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-white m-0 mb-4 leading-[1.15]">
                 About Correct Display Systems
               </h1>
               <p className="text-base sm:text-lg text-[#D4D4D4] m-0 leading-relaxed max-w-3xl">
-                Correct Display Systems supplies a structured 61-product range of writing boards,
-                stand-mounted assemblies, notice cases, sliding aluminium channel systems, glass and
-                acrylic panels, office planners, and display accessories across 7 specialized
+                Correct Display Systems supplies a structured 61-product catalogue of writing
+                boards, stand-mounted assemblies, notice cases, sliding aluminium channel systems,
+                glass and acrylic panels, office planners, and display accessories across 7
                 categories.
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-              <ButtonLink
-                to="/#catalogue"
-                state={{ scrollTo: 'catalogue' }}
-                variant="primary"
-                size="md"
-              >
+              <ButtonLink to="/products" variant="primary" size="md">
                 Explore Products
                 <ArrowRight size={16} />
               </ButtonLink>
-              <ButtonLink to="/get-in-touch" variant="outline-light" size="md">
+              <ButtonLink to="/contact" variant="outline-light" size="md">
                 Get In Touch
               </ButtonLink>
             </div>
@@ -99,42 +106,53 @@ export const AboutUs: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. Company Background & Identity */}
+      {/* Business Overview */}
       <section className="section bg-white border-b border-[#E2E2E2]">
         <div className="container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-6">
             <div className="border border-[#E2E2E2] border-t-4 border-t-[#87CEEB] rounded-md bg-white p-4">
-              <img
+              <ProductZoomImage
                 src="/images/company/workshop-overview.svg"
-                alt="Correct Display Systems catalogue architecture overview"
+                alt="Correct Display Systems 61-product catalogue architecture across 7 categories"
                 className="w-full h-auto rounded-sm"
+                loading="eager"
+                width={800}
+                height={500}
+                studioShadow={false}
+                enableZoom={false}
               />
               <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-[#E2E2E2]">
                 <div className="flex flex-col items-center gap-1.5 bg-[#F8F9FA] p-2.5 rounded-sm border border-[#E2E2E2]">
-                  <img
+                  <ProductZoomImage
                     src="/images/products/01-green-chalk-board.png"
-                    alt="#01 Green Chalk Board"
+                    alt="#01 Green Chalk Board — catalogue reference mockup"
+                    containerClassName="w-full h-14 flex items-center justify-center"
                     className="h-14 w-auto object-contain"
+                    sizes="96px"
                   />
                   <span className="text-[11px] font-semibold text-[#111111] text-center">
                     #01 Writing Boards
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 bg-[#F8F9FA] p-2.5 rounded-sm border border-[#E2E2E2]">
-                  <img
+                  <ProductZoomImage
                     src="/images/products/14-magnetic-revolving-white-board.png"
-                    alt="#14 Magnetic Revolving White Board"
+                    alt="#14 Magnetic Revolving White Board — catalogue reference mockup"
+                    containerClassName="w-full h-14 flex items-center justify-center"
                     className="h-14 w-auto object-contain"
+                    sizes="96px"
                   />
                   <span className="text-[11px] font-semibold text-[#111111] text-center">
                     #14 Revolving Stands
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5 bg-[#F8F9FA] p-2.5 rounded-sm border border-[#E2E2E2]">
-                  <img
+                  <ProductZoomImage
                     src="/images/products/31-single-aluminium-channel-board.png"
-                    alt="#31 Single Aluminium Channel Board"
+                    alt="#31 Single Aluminium Channel Board — catalogue reference mockup"
+                    containerClassName="w-full h-14 flex items-center justify-center"
                     className="h-14 w-auto object-contain"
+                    sizes="96px"
                   />
                   <span className="text-[11px] font-semibold text-[#111111] text-center">
                     #31 Channel Systems
@@ -147,37 +165,36 @@ export const AboutUs: React.FC = () => {
 
           <div className="lg:col-span-6">
             <SectionTitle
-              eyebrow="Company Introduction &amp; Identity"
-              title="Structured Product Classification Without Ambiguity"
+              eyebrow="Business Overview"
+              title="Clear Product Classification Without Ambiguity"
             />
             <p className="text-sm sm:text-base text-[#444444] leading-relaxed mb-4">
-              Correct Display Systems maintains an explicit separation between distinct board
-              constructions—keeping wall-mounted writing boards, fixed and mobile MS stands,
-              revolving double-sided frames, enclosed acrylic/glass notice cases, horizontal
-              sliding aluminium channel systems, glass/acrylic panels, and accessories as clearly
-              numbered SKUs (`#01`–`#61`).
+              Correct Display Systems keeps distinct board constructions clearly separated—listing
+              wall-mounted writing boards, fixed and mobile MS stands, revolving double-sided
+              frames, enclosed acrylic and glass notice cases, horizontal sliding aluminium channel
+              systems, glass and acrylic panels, and accessories as individual numbered records
+              (`#01`–`#61`).
             </p>
             <p className="text-sm sm:text-base text-[#444444] leading-relaxed mb-6">
-              Catalogue listings serve as structured product selections for schools, colleges,
-              corporate offices, training centres, hospitals, factories, and fabricators. Before any
-              order is confirmed, our team verifies material, magnetic backing, stand stability,
-              seams, and availability directly with manufacturing.
+              Our products serve classrooms, colleges, coaching institutes, offices, conference
+              rooms, hospitals, industrial units, and board fabricators. Every quotation is reviewed
+              against actual site dimensions and mounting requirements before production.
             </p>
             <div className="notice-box text-xs sm:text-sm">
-              <strong>Strict Governance Standard:</strong> Correct Display Systems does not publish
-              unverified capacity claims, invented prices, or excluded board types.
+              <strong>Verified Information Policy:</strong> We do not publish unverified capacity
+              figures, invented prices, or excluded product listings.
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Product & Business Overview (Tabular Matrix) */}
+      {/* Product Range Matrix */}
       <section className="section section-white">
         <div className="container">
           <SectionTitle
-            eyebrow="Product &amp; Business Overview"
-            title="Seven Supplied Product Categories"
-            subtitle="Inspect how our 61 active products are organized across functional groups."
+            eyebrow="7 Product Categories"
+            title="Product &amp; Supply Architecture"
+            subtitle="Open any category below to view its full product listing."
           />
 
           <div className="border border-[#E2E2E2] rounded-md overflow-hidden bg-white mb-8">
@@ -193,10 +210,11 @@ export const AboutUs: React.FC = () => {
                     <span className="inline-block px-2.5 py-1 text-xs font-bold bg-[#111111] text-white rounded-sm">
                       {cat.number}
                     </span>
-                    <img
+                    <ProductZoomImage
                       src={cat.image}
                       alt={cat.name}
-                      className="w-14 h-12 object-contain border border-[#E2E2E2] rounded-sm bg-white p-1"
+                      containerClassName="w-14 h-12 border border-[#E2E2E2] rounded-sm bg-white p-1 flex items-center justify-center"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="md:col-span-4">
@@ -207,8 +225,7 @@ export const AboutUs: React.FC = () => {
                   </div>
                   <div className="md:col-span-2 flex md:justify-end items-center gap-3">
                     <Link
-                      to={`/?category=${encodeURIComponent(cat.name)}#catalogue`}
-                      state={{ scrollTo: 'catalogue' }}
+                      to={`/products/category/${cat.id}`}
                       className="text-sm font-semibold text-[#111111] hover:underline decoration-[#87CEEB] underline-offset-4"
                     >
                       {cat.count} Products →
@@ -224,8 +241,8 @@ export const AboutUs: React.FC = () => {
               Excluded Product Scope (13 Non-Supplied Types)
             </h3>
             <p className="text-sm text-[#444444] mt-0 mb-4">
-              For complete clarity, the following 13 board types listed in the catalogue governance
-              brief are not supplied or advertised:
+              The following 13 product types from Page 21 of the catalogue governance brief are not
+              supplied or advertised:
             </p>
             <div className="excluded-list">
               {EXCLUDED_PRODUCTS.map((item, idx) => (
@@ -238,23 +255,23 @@ export const AboutUs: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Verified Manufacturing & Supply Capabilities */}
+      {/* Product & Manufacturing Focus + Quality & Customer Commitment */}
       <section className="section bg-white border-b border-[#E2E2E2]">
         <div className="container">
           <SectionTitle
-            eyebrow="Verified Capabilities &amp; Sizing Rules"
-            title="Supply &amp; Sizing Capabilities"
-            subtitle="All dimensions and custom builds follow our verified catalogue policies."
+            eyebrow="Product Focus &amp; Commitment"
+            title="Quality &amp; Customer Verification Standards"
+            subtitle="All sizing selections and custom builds follow transparent pre-order confirmation."
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            {VERIFIED_CAPABILITIES.map((cap) => (
+            {PRODUCT_FOCUS_ITEMS.map((item) => (
               <div
-                key={cap.title}
+                key={item.title}
                 className="border border-[#E2E2E2] border-l-[3px] border-l-[#87CEEB] rounded-md p-5 bg-[#F8F9FA]"
               >
-                <h3 className="text-base font-bold text-[#111111] mt-0 mb-2">{cap.title}</h3>
-                <p className="text-sm text-[#444444] m-0 leading-relaxed">{cap.detail}</p>
+                <h3 className="text-base font-bold text-[#111111] mt-0 mb-2">{item.title}</h3>
+                <p className="text-sm text-[#444444] m-0 leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -270,12 +287,12 @@ export const AboutUs: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Company Values */}
+      {/* Company Values */}
       <section className="section section-white">
         <div className="container">
           <SectionTitle
             eyebrow="Company Values"
-            title="How We Work With Buyers &amp; Institutions"
+            title="Principles Guiding Every Product Listing &amp; Quotation"
           />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -295,7 +312,7 @@ export const AboutUs: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Call To Action */}
+      {/* CTA */}
       <section className="section bg-white">
         <div className="container">
           <div className="bg-[#111111] text-white border-t-[3px] border-t-[#87CEEB] rounded-md p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -304,31 +321,26 @@ export const AboutUs: React.FC = () => {
                 Next Step
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white m-0 mb-2">
-                Explore Our 61 Products or Request a Custom Quotation
+                Explore All 61 Products or Contact Our Team
               </h2>
               <p className="text-sm sm:text-base text-[#D4D4D4] m-0 leading-relaxed">
-                Browse the complete catalogue or send your exact dimensions and installation
-                requirements directly to our team.
+                Browse the complete catalogue or send your required dimensions, quantity, and
+                installation location for manufacturing confirmation.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3 shrink-0">
-              <ButtonLink
-                to="/#catalogue"
-                state={{ scrollTo: 'catalogue' }}
-                variant="primary"
-                size="lg"
-              >
+              <ButtonLink to="/products" variant="primary" size="lg">
                 Explore Products
                 <ArrowRight size={17} />
               </ButtonLink>
-              <ButtonLink to="/get-in-touch" variant="outline-light" size="lg">
-                Contact Our Team
+              <ButtonLink to="/contact" variant="outline-light" size="lg">
+                Contact Us
               </ButtonLink>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 };

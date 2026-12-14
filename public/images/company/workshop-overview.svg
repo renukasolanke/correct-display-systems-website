@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="8" fill="#F8F9FA"/>
+  <rect x="32" y="32" width="736" height="436" rx="6" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="2"/>
+  <rect x="32" y="32" width="736" height="60" rx="6" fill="#111111"/>
+  <rect x="32" y="80" width="736" height="12" fill="#111111"/>
+  <rect x="32" y="89" width="736" height="3" fill="#87CEEB"/>
+  <text x="64" y="69" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">CORRECT DISPLAY SYSTEMS — CATALOGUE ARCHITECTURE</text>
+
+  <!-- Technical Board Blueprint Panel -->
+  <rect x="64" y="122" width="420" height="314" rx="4" fill="#F8F9FA" stroke="#E2E2E2" stroke-width="1.5"/>
+  <g stroke="#E2E2E2" stroke-width="1">
+    <path d="M64 174H484M64 226H484M64 278H484M64 330H484M64 382H484"/>
+    <path d="M134 122V436M204 122V436M274 122V436M344 122V436M414 122V436"/>
+  </g>
+  <rect x="108" y="162" width="332" height="196" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+  <rect x="120" y="174" width="308" height="172" fill="#F2FAFD" stroke="#87CEEB" stroke-width="2"/>
+  <text x="274" y="250" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#111111">STANDARD SIZES THROUGH 4 x 8 FT</text>
+  <text x="274" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#444444">4 x 10 FT SPECIAL ORDER &amp; CUSTOM</text>
+  <rect x="184" y="358" width="180" height="8" rx="2" fill="#87CEEB"/>
+
+  <!-- Summary Specification Cards -->
+  <rect x="508" y="122" width="228" height="92" rx="4" fill="#F2FAFD" stroke="#87CEEB" stroke-width="1.5"/>
+  <text x="530" y="160" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#111111">61</text>
+  <text x="530" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#444444">Active Catalogue Products</text>
+
+  <rect x="508" y="233" width="228" height="92" rx="4" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.5"/>
+  <text x="530" y="271" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#111111">07</text>
+  <text x="530" y="297" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#444444">Product Categories</text>
+
+  <rect x="508" y="344" width="228" height="92" rx="4" fill="#111111"/>
+  <text x="530" y="380" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#87CEEB">Per-Order Builds</text>
+  <text x="530" y="406" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#E5E5E5">Confirmed Before Production</text>
+</svg>

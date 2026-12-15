@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Block direct HTTP access to internal config, source, SQL, and .env files
+<FilesMatch "(\.env|\.sql|\.md|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(config|src|database)/ - [F,L]
+</IfModule>

@@ -45,16 +45,6 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <div className="top-notice">
-        <div className="container">
-          <span>
-            <strong>Correct Display Systems</strong> — 61 Products Across 7 Categories · Standard,
-            Special Order (4 x 10 ft) &amp; Custom Sizes
-          </span>
-          <span>Manufacturing Confirmation Required on Quotation</span>
-        </div>
-      </div>
-
       <header className="navbar">
         <div className="container navbar-inner">
           <Link
